@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function($scope,spUtil) {
+	/* widget controller */
+	var c = this;
+
+	c.server.get({action:"test1"}).then(function(response){
+		console.log(response.data.test);
+		c.test = response.data.test;
+	})
+
+	c.server.get({action:"test2"}).then(function(response){
+		console.log(response.data.test);
+		c.test = response.data.test;
+	})
+
+
+	$scope.getValue = function(mydata){
+		c.server.get({action:"myValue",mydata:mydata}).then(function(response){
+			spUtil.addInfoMessage(response.data.newValue);
+			c.test = response.data.newValue;
+		})
+	}
+
+
+
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css/>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>client_server_communication</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>client server communication</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+	/* populate the 'data' object */
+	/* e.g., data.table = $sp.getValue('table'); */
+
+	if(input.action == "test1"){
+		data.test = "test1";
+	}
+
+	if(input.action == "test2"){
+		data.test = "test2";
+	}
+
+if(input.action=="myValue"){
+	//$sp.log(input.mydata);
+	data.newValue = "hi";
+}
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-18 06:37:14</sys_created_on>
+        <sys_id>e9148d1b47cec710f28914bf016d4321</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>client server communication</sys_name>
+        <sys_package display_value="Portals Learning" source="x_2103154_portal_0">41c3411b47cec710f28914bf016d4381</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Portals Learning">41c3411b47cec710f28914bf016d4381</sys_scope>
+        <sys_update_name>sp_widget_e9148d1b47cec710f28914bf016d4321</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-18 06:37:14</sys_updated_on>
+        <template><![CDATA[<div>
+<!-- your widget template -->
+  {{c.test}}
+</div>
+<input type="text" value="myvalue" ng-model = "myvalue">
+<button ng-click="getValue(myvalue)">submit</button>]]></template>
+    </sp_widget>
+</record_update>
