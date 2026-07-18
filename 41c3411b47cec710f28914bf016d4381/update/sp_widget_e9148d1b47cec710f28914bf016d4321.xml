@@ -39,7 +39,7 @@
         <link><![CDATA[function link(scope, element, attrs, controller) {
   
 }]]></link>
-        <name>client server communication</name>
+        <name>client server communications</name>
         <option_schema/>
         <public>false</public>
         <roles/>
@@ -66,14 +66,14 @@ if(input.action=="myValue"){
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-07-18 06:37:14</sys_created_on>
         <sys_id>e9148d1b47cec710f28914bf016d4321</sys_id>
-        <sys_mod_count>0</sys_mod_count>
-        <sys_name>client server communication</sys_name>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>client server communications</sys_name>
         <sys_package display_value="Portals Learning" source="x_2103154_portal_0">41c3411b47cec710f28914bf016d4381</sys_package>
         <sys_policy/>
         <sys_scope display_value="Portals Learning">41c3411b47cec710f28914bf016d4381</sys_scope>
         <sys_update_name>sp_widget_e9148d1b47cec710f28914bf016d4321</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-07-18 06:37:14</sys_updated_on>
+        <sys_updated_on>2026-07-18 06:54:10</sys_updated_on>
         <template><![CDATA[<div>
 <!-- your widget template -->
   {{c.test}}
